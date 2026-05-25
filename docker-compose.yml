@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  # Instance 1: No resource constraints (baseline)
+  sim-unconstrained:
+    build: .
+    container_name: scheduler-unconstrained
+    ports:
+      - "3001:3000"
+    restart: unless-stopped
+
+  # Instance 2: CPU-limited instance (0.5 cores)
+  sim-cpu-limited:
+    build: .
+    container_name: scheduler-cpu-limited
+    ports:
+      - "3002:3000"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+    restart: unless-stopped
+
+  # Instance 3: Memory-limited instance (256MB)
+  sim-mem-limited:
+    build: .
+    container_name: scheduler-mem-limited
+    ports:
+      - "3003:3000"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    restart: unless-stopped
